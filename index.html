@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vetri IT Systems - Payslip Generator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      .print-only { display: block !important; }
+      body { background: white !important; }
+      .payslip-container { box-shadow: none !important; }
+    }
+    .input-field {
+      transition: all 0.2s ease;
+    }
+    .input-field:focus {
+      transform: translateY(-1px);
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full bg-slate-900 text-slate-100 overflow-auto">
+  <div id="app-wrapper" class="w-full min-h-full"><!-- Header -->
+   <header class="bg-gradient-to-r from-emerald-600 to-teal-600 py-6 px-4 no-print">
+    <div class="max-w-6xl mx-auto flex items-center gap-4">
+     <div class="w-12 h-12 bg-white rounded-xl flex items-center justify-center shadow-lg">
+      <svg class="w-8 h-8 text-emerald-600" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+      </svg>
+     </div>
+     <div>
+      <h1 id="header-company-name" class="text-2xl font-bold text-white">Vetri IT Systems</h1>
+      <p class="text-emerald-100 text-sm">Employee Payslip Generator</p>
+     </div>
+    </div>
+   </header>
+   <main class="max-w-6xl mx-auto p-4 md:p-6"><!-- Input Form -->
+    <div id="input-section" class="no-print bg-slate-800 rounded-2xl p-6 mb-6 border border-slate-700">
+     <h2 class="text-lg font-semibold text-emerald-400 mb-4 flex items-center gap-2">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+      </svg> Enter Employee Details</h2>
+     <form id="payslip-form" class="grid md:grid-cols-2 lg:grid-cols-3 gap-4"><!-- Employee Info -->
+      <div class="space-y-4 md:col-span-2 lg:col-span-3">
+       <div class="bg-slate-700/50 rounded-xl p-4">
+        <h3 class="text-sm font-medium text-slate-400 mb-3">Employee Information</h3>
+        <div class="grid md:grid-cols-3 gap-4">
+         <div><label class="block text-xs text-slate-400 mb-1">Employee Name *</label> <input type="text" id="emp-name" required class="input-field w-full bg-slate-700 border border-slate-600 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500" placeholder="John Doe">
+         </div>
+         <div><label class="block text-xs text-slate-400 mb-1">Employee ID *</label> <input type="text" id="emp-id" required class="input-field w-full bg-slate-700 border border-slate-600 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500" placeholder="VIT001">
+         </div>
+         <div><label class="block text-xs text-slate-400 mb-1">Designation *</label> <input type="text" id="emp-designation" required class="input-field w-full bg-slate-700 border border-slate-600 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500" placeholder="Software Engineer">
+         </div>
+         <div><label class="block text-xs text-slate-400 mb-1">Department</label> <input type="text" id="emp-department" class="input-field w-full bg-slate-700 border border-slate-600 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500" placeholder="Development">
+         </div>
+         <div><label class="block text-xs text-slate-400 mb-1">Date of Joining</label> <input type="date" id="emp-doj" class="input-field w-full bg-slate-700 border border-slate-600 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500">
+         </div>
+         <div><label class="block text-xs text-slate-400 mb-1">Pay Period *</label> <input type="month" id="pay-period" required class="input-field w-full bg-slate-700 border border-slate-600 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500">
+         </div>
+         <div><label class="block text-xs text-slate-400 mb-1">Bank Account No.</label> <input type="text" id="bank-account" class="input-field w-full bg-slate-700 border border-slate-600 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500" placeholder="XXXX XXXX XXXX">
+         </div>
+         <div><label class="block text-xs text-slate-400 mb-1">PAN Number</label> <input type="text" id="pan-number" class="input-field w-full bg-slate-700 border border-slate-600 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500" placeholder="ABCDE1234F">
+         </div>
+         <div><label class="block text-xs text-slate-400 mb-1">Working Days</label> <input type="number" id="working-days" class="input-field w-full bg-slate-700 border border-slate-600 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500" placeholder="22" min="0" max="31">
+         </div>
+        </div>
+       </div>
+      </div><!-- Earnings -->
+      <div class="bg-slate-700/50 rounded-xl p-4">
+       <h3 class="text-sm font-medium text-emerald-400 mb-3 flex items-center gap-2">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg> Earnings</h3>
+       <div class="space-y-3">
+        <div><label class="block text-xs text-slate-400 mb-1">Basic Salary *</label> <input type="number" id="basic-salary" required class="input-field w-full bg-slate-700 border border-slate-600 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500" placeholder="25000" min="0">
+        </div>
+        <div><label class="block text-xs text-slate-400 mb-1">House Rent Allowance (HRA)</label> <input type="number" id="hra" class="input-field w-full bg-slate-700 border border-slate-600 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500" placeholder="10000" min="0">
+        </div>
+        <div><label class="block text-xs text-slate-400 mb-1">Dearness Allowance (DA)</label> <input type="number" id="da" class="input-field w-full bg-slate-700 border border-slate-600 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500" placeholder="5000" min="0">
+        </div>
+        <div><label class="block text-xs text-slate-400 mb-1">Special Allowance</label> <input type="number" id="special-allowance" class="input-field w-full bg-slate-700 border border-slate-600 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500" placeholder="3000" min="0">
+        </div>
+        <div><label class="block text-xs text-slate-400 mb-1">Medical Allowance</label> <input type="number" id="medical-allowance" class="input-field w-full bg-slate-700 border border-slate-600 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500" placeholder="1500" min="0">
+        </div>
+        <div><label class="block text-xs text-slate-400 mb-1">Transport Allowance</label> <input type="number" id="transport-allowance" class="input-field w-full bg-slate-700 border border-slate-600 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500" placeholder="1600" min="0">
+        </div>
+        <div><label class="block text-xs text-slate-400 mb-1">Other Earnings</label> <input type="number" id="other-earnings" class="input-field w-full bg-slate-700 border border-slate-600 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500" placeholder="0" min="0">
+        </div>
+       </div>
+      </div><!-- Deductions -->
+      <div class="bg-slate-700/50 rounded-xl p-4">
+       <h3 class="text-sm font-medium text-rose-400 mb-3 flex items-center gap-2">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg> Deductions</h3>
+       <div class="space-y-3">
+        <div><label class="block text-xs text-slate-400 mb-1">Provident Fund (PF)</label> <input type="number" id="pf" class="input-field w-full bg-slate-700 border border-slate-600 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500" placeholder="1800" min="0">
+        </div>
+        <div><label class="block text-xs text-slate-400 mb-1">Employee State Insurance (ESI)</label> <input type="number" id="esi" class="input-field w-full bg-slate-700 border border-slate-600 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500" placeholder="0" min="0">
+        </div>
+        <div><label class="block text-xs text-slate-400 mb-1">Professional Tax</label> <input type="number" id="professional-tax" class="input-field w-full bg-slate-700 border border-slate-600 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500" placeholder="200" min="0">
+        </div>
+        <div><label class="block text-xs text-slate-400 mb-1">Income Tax (TDS)</label> <input type="number" id="income-tax" class="input-field w-full bg-slate-700 border border-slate-600 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500" placeholder="0" min="0">
+        </div>
+        <div><label class="block text-xs text-slate-400 mb-1">Loan Deduction</label> <input type="number" id="loan-deduction" class="input-field w-full bg-slate-700 border border-slate-600 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500" placeholder="0" min="0">
+        </div>
+        <div><label class="block text-xs text-slate-400 mb-1">Other Deductions</label> <input type="number" id="other-deductions" class="input-field w-full bg-slate-700 border border-slate-600 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500" placeholder="0" min="0">
+        </div>
+       </div>
+      </div><!-- Actions -->
+      <div class="flex flex-col justify-end gap-3"><button type="submit" class="w-full bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white font-semibold py-3 px-4 rounded-xl transition-all duration-200 flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+        </svg> Generate Payslip </button> <button type="button" id="clear-btn" class="w-full bg-slate-700 hover:bg-slate-600 text-slate-300 font-medium py-2.5 px-4 rounded-xl transition-all duration-200"> Clear Form </button>
+      </div>
+     </form>
+    </div><!-- Payslip Preview -->
+    <div id="payslip-preview" class="hidden">
+     <div class="no-print flex justify-between items-center mb-4">
+      <h2 class="text-lg font-semibold text-emerald-400">Payslip Preview</h2>
+      <div class="flex gap-2"><button id="print-btn" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-lg transition-colors flex items-center gap-2">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+        </svg> Print </button> <button id="new-payslip-btn" class="bg-slate-700 hover:bg-slate-600 text-white px-4 py-2 rounded-lg transition-colors"> New Payslip </button>
+      </div>
+     </div><!-- Payslip Document -->
+     <div id="payslip-document" class="payslip-container bg-white text-slate-800 rounded-2xl shadow-2xl overflow-hidden"><!-- Company Header -->
+      <div class="bg-gradient-to-r from-emerald-600 to-teal-600 text-white p-6">
+       <div class="flex items-center gap-4">
+        <div class="w-16 h-16 bg-white rounded-xl flex items-center justify-center shadow-lg">
+         <svg class="w-10 h-10 text-emerald-600" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+         </svg>
+        </div>
+        <div>
+         <h1 id="payslip-company-name" class="text-2xl font-bold">Vetri IT Systems</h1>
+         <p id="payslip-company-address" class="text-emerald-100 text-sm">Technology Solutions Provider</p>
+        </div>
+       </div>
+       <div class="mt-4 pt-4 border-t border-emerald-500/30">
+        <h2 class="text-lg font-semibold">PAYSLIP</h2>
+        <p id="payslip-period" class="text-emerald-100 text-sm">For the month of January 2024</p>
+       </div>
+      </div><!-- Employee Details -->
+      <div class="p-6 border-b border-slate-200">
+       <div class="grid md:grid-cols-2 gap-4 text-sm">
+        <div class="space-y-2">
+         <div class="flex"><span class="text-slate-500 w-36">Employee Name</span> <span id="ps-emp-name" class="font-medium text-slate-800">:</span>
+         </div>
+         <div class="flex"><span class="text-slate-500 w-36">Employee ID</span> <span id="ps-emp-id" class="font-medium text-slate-800">:</span>
+         </div>
+         <div class="flex"><span class="text-slate-500 w-36">Designation</span> <span id="ps-designation" class="font-medium text-slate-800">:</span>
+         </div>
+         <div class="flex"><span class="text-slate-500 w-36">Department</span> <span id="ps-department" class="font-medium text-slate-800">:</span>
+         </div>
+        </div>
+        <div class="space-y-2">
+         <div class="flex"><span class="text-slate-500 w-36">Date of Joining</span> <span id="ps-doj" class="font-medium text-slate-800">:</span>
+         </div>
+         <div class="flex"><span class="text-slate-500 w-36">Bank Account</span> <span id="ps-bank" class="font-medium text-slate-800">:</span>
+         </div>
+         <div class="flex"><span class="text-slate-500 w-36">PAN Number</span> <span id="ps-pan" class="font-medium text-slate-800">:</span>
+         </div>
+         <div class="flex"><span class="text-slate-500 w-36">Working Days</span> <span id="ps-working-days" class="font-medium text-slate-800">:</span>
+         </div>
+        </div>
+       </div>
+      </div><!-- Earnings & Deductions -->
+      <div class="p-6 grid md:grid-cols-2 gap-6"><!-- Earnings -->
+       <div>
+        <h3 class="text-sm font-semibold text-emerald-600 mb-3 pb-2 border-b border-emerald-200">EARNINGS</h3>
+        <div class="space-y-2 text-sm">
+         <div class="flex justify-between"><span class="text-slate-600">Basic Salary</span> <span id="ps-basic" class="font-medium">₹0</span>
+         </div>
+         <div class="flex justify-between"><span class="text-slate-600">House Rent Allowance</span> <span id="ps-hra" class="font-medium">₹0</span>
+         </div>
+         <div class="flex justify-between"><span class="text-slate-600">Dearness Allowance</span> <span id="ps-da" class="font-medium">₹0</span>
+         </div>
+         <div class="flex justify-between"><span class="text-slate-600">Special Allowance</span> <span id="ps-special" class="font-medium">₹0</span>
+         </div>
+         <div class="flex justify-between"><span class="text-slate-600">Medical Allowance</span> <span id="ps-medical" class="font-medium">₹0</span>
+         </div>
+         <div class="flex justify-between"><span class="text-slate-600">Transport Allowance</span> <span id="ps-transport" class="font-medium">₹0</span>
+         </div>
+         <div class="flex justify-between"><span class="text-slate-600">Other Earnings</span> <span id="ps-other-earn" class="font-medium">₹0</span>
+         </div>
+         <div class="flex justify-between pt-2 border-t border-slate-200 font-semibold text-emerald-700"><span>Total Earnings</span> <span id="ps-total-earnings">₹0</span>
+         </div>
+        </div>
+       </div><!-- Deductions -->
+       <div>
+        <h3 class="text-sm font-semibold text-rose-600 mb-3 pb-2 border-b border-rose-200">DEDUCTIONS</h3>
+        <div class="space-y-2 text-sm">
+         <div class="flex justify-between"><span class="text-slate-600">Provident Fund (PF)</span> <span id="ps-pf" class="font-medium">₹0</span>
+         </div>
+         <div class="flex justify-between"><span class="text-slate-600">ESI</span> <span id="ps-esi" class="font-medium">₹0</span>
+         </div>
+         <div class="flex justify-between"><span class="text-slate-600">Professional Tax</span> <span id="ps-pt" class="font-medium">₹0</span>
+         </div>
+         <div class="flex justify-between"><span class="text-slate-600">Income Tax (TDS)</span> <span id="ps-tax" class="font-medium">₹0</span>
+         </div>
+         <div class="flex justify-between"><span class="text-slate-600">Loan Deduction</span> <span id="ps-loan" class="font-medium">₹0</span>
+         </div>
+         <div class="flex justify-between"><span class="text-slate-600">Other Deductions</span> <span id="ps-other-ded" class="font-medium">₹0</span>
+         </div>
+         <div class="flex justify-between pt-2 border-t border-slate-200 font-semibold text-rose-700"><span>Total Deductions</span> <span id="ps-total-deductions">₹0</span>
+         </div>
+        </div>
+       </div>
+      </div><!-- Net Salary -->
+      <div class="mx-6 mb-6 p-4 bg-gradient-to-r from-emerald-50 to-teal-50 rounded-xl border border-emerald-200">
+       <div class="flex justify-between items-center">
+        <div><span class="text-slate-600 text-sm">Net Salary</span>
+         <p id="ps-net-words" class="text-xs text-slate-500 mt-1">Rupees Zero Only</p>
+        </div><span id="ps-net-salary" class="text-2xl font-bold text-emerald-700">₹0</span>
+       </div>
+      </div><!-- Footer -->
+      <div class="px-6 pb-6">
+       <div class="flex justify-between items-end pt-4 border-t border-slate-200">
+        <div class="text-xs text-slate-400">
+         <p>This is a computer-generated payslip.</p>
+         <p>Generated on: <span id="ps-gen-date"></span></p>
+        </div>
+        <div class="text-right">
+         <div class="w-32 border-t border-slate-400 pt-1">
+          <p class="text-xs text-slate-500">Authorized Signature</p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </main>
+  </div>
+  <script>
+    // Default configuration
+    const defaultConfig = {
+      company_name: 'Vetri IT Systems',
+      company_address: 'Technology Solutions Provider',
+      primary_color: '#059669',
+      secondary_color: '#0d9488',
+      background_color: '#0f172a',
+      surface_color: '#1e293b',
+      text_color: '#f1f5f9'
+    };
+
+    let config = { ...defaultConfig };
+
+    // Format currency
+    function formatCurrency(amount) {
+      return '₹' + Number(amount || 0).toLocaleString('en-IN');
+    }
+
+    // Convert number to words
+    function numberToWords(num) {
+      if (num === 0) return 'Zero';
+      
+      const ones = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen'];
+      const tens = ['', '', 'Twenty', 'Thirty', 'Forty', 'Fifty', 'Sixty', 'Seventy', 'Eighty', 'Ninety'];
+      
+      function convertLessThanThousand(n) {
+        if (n === 0) return '';
+        if (n < 20) return ones[n];
+        if (n < 100) return tens[Math.floor(n / 10)] + (n % 10 ? ' ' + ones[n % 10] : '');
+        return ones[Math.floor(n / 100)] + ' Hundred' + (n % 100 ? ' ' + convertLessThanThousand(n % 100) : '');
+      }
+      
+      if (num >= 10000000) {
+        return convertLessThanThousand(Math.floor(num / 10000000)) + ' Crore ' + numberToWords(num % 10000000);
+      }
+      if (num >= 100000) {
+        return convertLessThanThousand(Math.floor(num / 100000)) + ' Lakh ' + numberToWords(num % 100000);
+      }
+      if (num >= 1000) {
+        return convertLessThanThousand(Math.floor(num / 1000)) + ' Thousand ' + numberToWords(num % 1000);
+      }
+      return convertLessThanThousand(num);
+    }
+
+    // Format date
+    function formatDate(dateStr) {
+      if (!dateStr) return 'N/A';
+      const date = new Date(dateStr);
+      return date.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+    }
+
+    // Format month
+    function formatMonth(monthStr) {
+      if (!monthStr) return 'N/A';
+      const date = new Date(monthStr + '-01');
+      return date.toLocaleDateString('en-IN', { month: 'long', year: 'numeric' });
+    }
+
+    // Generate payslip
+    function generatePayslip(e) {
+      e.preventDefault();
+      
+      // Get form values
+      const empName = document.getElementById('emp-name').value;
+      const empId = document.getElementById('emp-id').value;
+      const designation = document.getElementById('emp-designation').value;
+      const department = document.getElementById('emp-department').value || 'N/A';
+      const doj = document.getElementById('emp-doj').value;
+      const payPeriod = document.getElementById('pay-period').value;
+      const bankAccount = document.getElementById('bank-account').value || 'N/A';
+      const panNumber = document.getElementById('pan-number').value || 'N/A';
+      const workingDays = document.getElementById('working-days').value || 'N/A';
+
+      // Earnings
+      const basic = parseFloat(document.getElementById('basic-salary').value) || 0;
+      const hra = parseFloat(document.getElementById('hra').value) || 0;
+      const da = parseFloat(document.getElementById('da').value) || 0;
+      const special = parseFloat(document.getElementById('special-allowance').value) || 0;
+      const medical = parseFloat(document.getElementById('medical-allowance').value) || 0;
+      const transport = parseFloat(document.getElementById('transport-allowance').value) || 0;
+      const otherEarn = parseFloat(document.getElementById('other-earnings').value) || 0;
+
+      // Deductions
+      const pf = parseFloat(document.getElementById('pf').value) || 0;
+      const esi = parseFloat(document.getElementById('esi').value) || 0;
+      const pt = parseFloat(document.getElementById('professional-tax').value) || 0;
+      const tax = parseFloat(document.getElementById('income-tax').value) || 0;
+      const loan = parseFloat(document.getElementById('loan-deduction').value) || 0;
+      const otherDed = parseFloat(document.getElementById('other-deductions').value) || 0;
+
+      // Calculate totals
+      const totalEarnings = basic + hra + da + special + medical + transport + otherEarn;
+      const totalDeductions = pf + esi + pt + tax + loan + otherDed;
+      const netSalary = totalEarnings - totalDeductions;
+
+      // Update payslip
+      document.getElementById('payslip-company-name').textContent = config.company_name;
+      document.getElementById('payslip-company-address').textContent = config.company_address;
+      document.getElementById('payslip-period').textContent = 'For the month of ' + formatMonth(payPeriod);
+      
+      document.getElementById('ps-emp-name').textContent = ': ' + empName;
+      document.getElementById('ps-emp-id').textContent = ': ' + empId;
+      document.getElementById('ps-designation').textContent = ': ' + designation;
+      document.getElementById('ps-department').textContent = ': ' + department;
+      document.getElementById('ps-doj').textContent = ': ' + formatDate(doj);
+      document.getElementById('ps-bank').textContent = ': ' + bankAccount;
+      document.getElementById('ps-pan').textContent = ': ' + panNumber;
+      document.getElementById('ps-working-days').textContent = ': ' + workingDays;
+
+      // Earnings
+      document.getElementById('ps-basic').textContent = formatCurrency(basic);
+      document.getElementById('ps-hra').textContent = formatCurrency(hra);
+      document.getElementById('ps-da').textContent = formatCurrency(da);
+      document.getElementById('ps-special').textContent = formatCurrency(special);
+      document.getElementById('ps-medical').textContent = formatCurrency(medical);
+      document.getElementById('ps-transport').textContent = formatCurrency(transport);
+      document.getElementById('ps-other-earn').textContent = formatCurrency(otherEarn);
+      document.getElementById('ps-total-earnings').textContent = formatCurrency(totalEarnings);
+
+      // Deductions
+      document.getElementById('ps-pf').textContent = formatCurrency(pf);
+      document.getElementById('ps-esi').textContent = formatCurrency(esi);
+      document.getElementById('ps-pt').textContent = formatCurrency(pt);
+      document.getElementById('ps-tax').textContent = formatCurrency(tax);
+      document.getElementById('ps-loan').textContent = formatCurrency(loan);
+      document.getElementById('ps-other-ded').textContent = formatCurrency(otherDed);
+      document.getElementById('ps-total-deductions').textContent = formatCurrency(totalDeductions);
+
+      // Net salary
+      document.getElementById('ps-net-salary').textContent = formatCurrency(netSalary);
+      document.getElementById('ps-net-words').textContent = 'Rupees ' + numberToWords(Math.round(netSalary)) + ' Only';
+      
+      // Generation date
+      document.getElementById('ps-gen-date').textContent = new Date().toLocaleDateString('en-IN', { 
+        day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' 
+      });
+
+      // Show preview
+      document.getElementById('input-section').classList.add('hidden');
+      document.getElementById('payslip-preview').classList.remove('hidden');
+    }
+
+    // Clear form
+    function clearForm() {
+      document.getElementById('payslip-form').reset();
+    }
+
+    // New payslip
+    function newPayslip() {
+      document.getElementById('payslip-preview').classList.add('hidden');
+      document.getElementById('input-section').classList.remove('hidden');
+    }
+
+    // Print payslip
+    function printPayslip() {
+      window.print();
+    }
+
+    // Update UI based on config
+    function updateUI() {
+      document.getElementById('header-company-name').textContent = config.company_name;
+    }
+
+    // Event listeners
+    document.getElementById('payslip-form').addEventListener('submit', generatePayslip);
+    document.getElementById('clear-btn').addEventListener('click', clearForm);
+    document.getElementById('new-payslip-btn').addEventListener('click', newPayslip);
+    document.getElementById('print-btn').addEventListener('click', printPayslip);
+
+    // Initialize Element SDK
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async (newConfig) => {
+          config = { ...defaultConfig, ...newConfig };
+          updateUI();
+        },
+        mapToCapabilities: (cfg) => ({
+          recolorables: [],
+          borderables: [],
+          fontEditable: undefined,
+          fontSizeable: undefined
+        }),
+        mapToEditPanelValues: (cfg) => new Map([
+          ['company_name', cfg.company_name || defaultConfig.company_name],
+          ['company_address', cfg.company_address || defaultConfig.company_address]
+        ])
+      });
+    }
+
+    // Set default date to current month
+    document.getElementById('pay-period').value = new Date().toISOString().slice(0, 7);
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9c07abf5c7ee0b19',t:'MTc2ODgzOTc1NS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
